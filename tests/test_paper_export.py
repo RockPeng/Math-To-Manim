@@ -2,6 +2,7 @@
 import json
 import pytest
 
+from astra.client import MODEL
 from astra.models import STAGES
 from astra.pipeline import digest, save
 from scripts.export_paper_candidate import export_candidate
@@ -27,10 +28,10 @@ def authored_run(tmp_path):
         audit = run / f'attempts/001-{stage}-astra-audit.json'
         save(audit, {'evidence': [candidate.relative_to(run).as_posix()]})
         save(audit.with_suffix('.record.json'), {
-            'model': 'gpt-6-astra', 'role': 'astra-evidence-auditor',
+            'model': MODEL, 'role': 'astra-evidence-auditor',
             'input_hashes': {candidate.relative_to(run).as_posix(): digest(candidate)},
         })
-    save(run / 'manifest.json', {'status': 'completed', 'model': 'gpt-6-astra',
+    save(run / 'manifest.json', {'status': 'completed', 'model': MODEL,
          'stages': stages, 'review_mode': 'off', 'review_status': 'astra_only'})
     return tmp_path, paper, run
 

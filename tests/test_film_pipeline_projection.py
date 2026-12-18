@@ -41,6 +41,7 @@ def test_current_tree_shows_the_silos_and_matching_mythos_stops():
     assert pipelines == [
         "pipeline:argon",
         "pipeline:astra",
+        "pipeline:deepseek",
         "pipeline:fable",
         "pipeline:glm",
         "pipeline:grok",
@@ -58,6 +59,19 @@ def test_current_tree_shows_the_silos_and_matching_mythos_stops():
     ]
     assert astra == ["intent", "cartographer", "curriculum", "math-director",
                      "cinematographer", "scene-composer"]
+    deepseek = [
+        entity["label"]
+        for entity in extraction["entities"]
+        if entity["id"].startswith("stage:deepseek:")
+    ]
+    assert deepseek == [
+        "intent",
+        "cartographer",
+        "curriculum",
+        "math-director",
+        "cinematographer",
+        "composer",
+    ]
     modes = {
         entity["label"]: entity["data"].get("default", False)
         for entity in extraction["entities"]
